@@ -1,6 +1,6 @@
 /* linQ MY CARE v14: static app shell only; never cache user records or network API data. */
-/* Test build v14.3-fix.4: the cache name changes with every build, otherwise an installed app keeps serving the old shell when offline. */
-const CACHE = 'linq-my-care-shell-v14-3-fix-4';
+/* Test build v14.3-fix.5: the cache name changes with every build, otherwise an installed app keeps serving the old shell when offline. */
+const CACHE = 'linq-my-care-shell-v14-3-fix-5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));

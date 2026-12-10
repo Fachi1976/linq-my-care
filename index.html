@@ -351,10 +351,11 @@ function askPassword(opts){return new Promise(resolve=>{
  i1.value='';i2.value='';i1.type='password';i2.type='password';show.checked=false;err.hidden=true;err.textContent='';
  i1.autocomplete=i2.autocomplete=opts.confirm?'new-password':'current-password';
  const fail=m=>{err.textContent=m;err.hidden=false};
- const close=v=>{dlg.style.display='none';i1.value='';i2.value='';i1.type='password';i2.type='password';show.checked=false;form.onsubmit=null;dlg.onkeydown=null;document.getElementById('passwordCancel').onclick=null;show.onchange=null;try{if(opener&&opener.focus)opener.focus()}catch(e){}resolve(v)};
+ const onKey=e=>{if(e.key==='Escape'){e.preventDefault();close(null)}};
+ const close=v=>{dlg.style.display='none';i1.value='';i2.value='';i1.type='password';i2.type='password';show.checked=false;form.onsubmit=null;document.removeEventListener('keydown',onKey);document.getElementById('passwordCancel').onclick=null;show.onchange=null;try{if(opener&&opener.focus)opener.focus()}catch(e){}resolve(v)};
  show.onchange=()=>{i1.type=i2.type=show.checked?'text':'password'};
  document.getElementById('passwordCancel').onclick=()=>close(null);
- dlg.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close(null)}};
+ document.addEventListener('keydown',onKey);
  form.onsubmit=e=>{e.preventDefault();const v=i1.value;
   if(!v)return fail('נא להקליד סיסמה');
   if(opts.minLength&&v.length<opts.minLength)return fail('הסיסמה חייבת לכלול לפחות '+opts.minLength+' תווים');
